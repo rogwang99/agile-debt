@@ -1,6 +1,6 @@
 // 有網路時抓最新版，沒網路時用已存的版本
-const PREFIX='agile-debt-', CACHE=PREFIX+'44aaf9c1fa';
-const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const PREFIX='agile-debt-', CACHE=PREFIX+'ad732840eb';
+const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','agile-debt-zh.docx','agile-debt-zh.pdf','agile-debt-en.docx','agile-debt-en.pdf'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith(PREFIX)&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
